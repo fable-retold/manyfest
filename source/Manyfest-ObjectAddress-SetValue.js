@@ -333,6 +333,13 @@ class ManyfestObjectAddressSetValue
 					}
 				}
 
+				// If the subproperty doesn't test as a proper Object, none of the rest of this is possible.
+				// This is a rare case where Arrays testing as Objects is useful
+				if (typeof(pObject[tmpBoxedPropertyName]) !== 'object')
+				{
+					return false;
+				}
+
 				// Guard: If the referrant is a number and the boxed property is not an array, or vice versa, return undefined.
 				//        This seems confusing to me at first read, so explaination:
 				//        Is the Boxed Object an Array?  TRUE

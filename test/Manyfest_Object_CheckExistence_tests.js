@@ -53,6 +53,21 @@ suite
 				);
 				test
 				(
+					'If a boxed property is missing or not an object, checkAddressExists should return false.',
+					(fTestComplete)=>
+					{
+						let _Manyfest = new libManyfest({});
+						let tmpSampleData = { Some: { NullData: null, StringData: 'NotAnObject', ObjectData: { Property: { Value: 1 } } } };
+						Expect(_Manyfest.checkAddressExists(tmpSampleData, 'Some.MissingData[Property].Value')).to.equal(false);
+						Expect(_Manyfest.checkAddressExists(tmpSampleData, 'Some.NullData[Property]')).to.equal(false);
+						Expect(_Manyfest.checkAddressExists(tmpSampleData, 'Some.NullData[Property].Value')).to.equal(false);
+						Expect(_Manyfest.checkAddressExists(tmpSampleData, 'Some.StringData[Property].Value')).to.equal(false);
+						Expect(_Manyfest.checkAddressExists(tmpSampleData, 'Some.ObjectData[Property].Value')).to.equal(true);
+						fTestComplete();
+					}
+				);
+				test
+				(
 					'It should be trivial to access subproperties with a schema by hash.',
 					(fTestComplete)=>
 					{

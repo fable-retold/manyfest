@@ -277,6 +277,10 @@ class ManyfestObjectAddressResolverGetValue
 				{
 					return undefined;
 				}
+				if (pObject[tmpBoxedPropertyName] === null)
+				{
+					return undefined;
+				}
 
 				// The "Reference" to the property within it, either an array element or object property
 				let tmpBoxedPropertyReference = pAddress.substring(tmpBracketStartIndex+1, tmpBracketStopIndex).trim();
@@ -528,6 +532,10 @@ class ManyfestObjectAddressResolverGetValue
 				}
 				// Check if the boxed property is an object.
 				if (typeof(pObject[tmpBoxedPropertyName]) != 'object')
+				{
+					return undefined;
+				}
+				if (pObject[tmpBoxedPropertyName] === null)
 				{
 					return undefined;
 				}

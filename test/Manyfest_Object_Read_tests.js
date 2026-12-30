@@ -65,6 +65,19 @@ suite
 				);
 				test
 				(
+					'Boxed properties on null values should not cause errors.',
+					(fTestComplete)=>
+					{
+						let _Manyfest = new libManyfest({});
+						let tmpNullSampleData = { Some: { TypeofData: null } };
+						Expect(_Manyfest.getValueAtAddress(tmpNullSampleData, 'Some.TypeofData[Property]')).to.equal(undefined);
+						Expect(_Manyfest.getValueAtAddress(tmpNullSampleData, 'Some.TypeofData[Property].Value')).to.equal(undefined);
+						Expect(_Manyfest.getValueAtAddress(tmpNullSampleData, `Some.TypeofData['Property'].Value`)).to.equal(undefined);
+						fTestComplete();
+					}
+				);
+				test
+				(
 					'It should be trivial to access subproperties with a schema by hash.',
 					(fTestComplete)=>
 					{

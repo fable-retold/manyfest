@@ -90,6 +90,18 @@ suite
 						fTestComplete();
 					}
 				);
+				test
+				(
+					'Deleting boxed properties on null values should return false.',
+					(fTestComplete)=>
+					{
+						let _Manyfest = new libManyfest({});
+						let tmpNullSampleData = { Some: { TypeofData: null } };
+						Expect(_Manyfest.deleteValueAtAddress(tmpNullSampleData, 'Some.TypeofData[Property]')).to.equal(false);
+						Expect(_Manyfest.deleteValueAtAddress(tmpNullSampleData, 'Some.TypeofData[Property].Value')).to.equal(false);
+						fTestComplete();
+					}
+				);
 			}
 		);
 	}

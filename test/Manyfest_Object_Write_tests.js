@@ -283,6 +283,22 @@ suite
 						fTestComplete();
 					}
 				);
+				test
+				(
+					'Nested boxed properties on non-object values return false',
+					(fTestComplete)=>
+					{
+						let _Manyfest = new libManyfest({});
+						let _SimpleObject = { Some: { TypeofData: 'NotAnObject' }, Count: 42 };
+						Expect(_Manyfest.setValueAtAddress(_SimpleObject, 'Some.TypeofData[Property].Value', '123'))
+							.to.equal(false);
+						Expect(_Manyfest.setValueAtAddress(_SimpleObject, `Count['Property'].Value`, '123'))
+							.to.equal(false);
+						Expect(_SimpleObject)
+							.to.deep.equal({ Some: { TypeofData: 'NotAnObject' }, Count: 42 });
+						fTestComplete();
+					}
+				);
 			}
 		);
 	}
