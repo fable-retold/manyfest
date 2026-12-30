@@ -114,6 +114,10 @@ class ManyfestObjectAddressResolverDeleteValue
 				{
 					return false;
 				}
+				if (pObject[tmpBoxedPropertyName] === null)
+				{
+					return false;
+				}
 
 				// The "Reference" to the property within it, either an array element or object property
 				let tmpBoxedPropertyReference = pAddress.substring(tmpBracketStartIndex+1, tmpBracketStopIndex).trim();
@@ -252,6 +256,10 @@ class ManyfestObjectAddressResolverDeleteValue
 				}
 				// Check if the boxed property is an object.
 				if (typeof(pObject[tmpBoxedPropertyName]) != 'object')
+				{
+					return false;
+				}
+				if (pObject[tmpBoxedPropertyName] === null)
 				{
 					return false;
 				}

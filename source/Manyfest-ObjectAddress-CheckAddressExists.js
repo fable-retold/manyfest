@@ -135,6 +135,10 @@ class ManyfestObjectAddressResolverCheckAddressExists
 				{
 					return false;
 				}
+				if (pObject[tmpBoxedPropertyName] === null)
+				{
+					return false;
+				}
 
 				// The "Reference" to the property within it, either an array element or object property
 				let tmpBoxedPropertyReference = pAddress.substring(tmpBracketStartIndex+1, tmpBracketStopIndex).trim();
@@ -315,6 +319,15 @@ class ManyfestObjectAddressResolverCheckAddressExists
 				{
 					// Because this is an impossible address, the property doesn't exist
 					// TODO: Should we throw an error in this condition?
+					return false;
+				}
+				// Check if the boxed property is an object.
+				if (typeof(pObject[tmpBoxedPropertyName]) != 'object')
+				{
+					return false;
+				}
+				if (pObject[tmpBoxedPropertyName] === null)
+				{
 					return false;
 				}
 
